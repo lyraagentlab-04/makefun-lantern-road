@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Road — open world malam sunyi</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1026; overflow: hidden; }
+  canvas#game { display: block; width: 100vw; height: 100vh; object-fit: contain; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Lantern Road, game open world: nyalakan lentera di jalan melingkar"></canvas>
+<script>
+  // penangkap error untuk uji lokal: pesan terakhir terbaca lewat window.__err
+  window.__err = null;
+  window.addEventListener('error', (e) => { window.__err = `${e.message} @ ${e.filename}:${e.lineno}`; });
+  window.addEventListener('unhandledrejection', (e) => { window.__err = String(e.reason); });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

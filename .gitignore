@@ -1,0 +1,5 @@
+out/
+kit/
+kit.tar.gz
+*.png
+!screenshots/*.png
