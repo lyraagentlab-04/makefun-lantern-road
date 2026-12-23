@@ -53,6 +53,13 @@ export function createWorld(rng) {
   // ----- pemain: mulai di luar gerbang, menghadap pusat dunia
   const player = { x: cx, z: cz + ringR + 180, heading: Math.PI, vx: 0, vz: 0, riding: false };
 
+  // ----- kunang-kunang: titik hangat yang melayang pelan
+  const fireflies = [];
+  for (let i = 0; i < 26; i++) {
+    fireflies.push({ x: rng.range(-1200, 1200), z: rng.range(-1200, 1200),
+                     y: rng.range(18, 70), ph: rng.range(0, 6.28), sp: rng.range(.25, .7) });
+  }
+
   // ----- rumput & kerikil di ruang dunia (bukan menempel kamera)
   const grass = [];
   for (let i = 0; i < 320; i++) {
@@ -67,7 +74,7 @@ export function createWorld(rng) {
     hint: '',
     player, cart, lanterns, landmarks, props, road,
     cam: { x: player.x, z: player.z, smoothYaw: Math.PI },
-    grass,
+    grass, fireflies,
     litCount: 0,
     visitedGate: false,
   };

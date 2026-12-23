@@ -347,6 +347,25 @@ export function createRenderer(canvas) {
     ctx.fillRect(p.x + 16 * s, p.y - h * 0.55, 6 * s, 9 * s);
   }
 
+  function drawFireflies(world, cam) {
+    for (const f of world.fireflies) {
+      const x = f.x + Math.sin(world.time * f.sp + f.ph) * 60;
+      const z = f.z + Math.cos(world.time * f.sp * 0.8 + f.ph) * 60;
+      const y = f.y + Math.sin(world.time * 1.4 + f.ph) * 12;
+      const p = project(cam, x, z, y);
+      if (!p || p.s < 0.25) continue;
+      const a = 0.45 + 0.4 * Math.sin(world.time * 2.2 + f.ph);
+      const rad = Math.max(1.5, 7 * p.s);
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 4);
+      g.addColorStop(0, `rgba(255, 214, 130, ${(a * 0.8).toFixed(2)})`);
+      g.addColorStop(1, 'rgba(255, 214, 130, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(255, 230, 170, ${a.toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad * 0.6, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
   // ---------- HUD ----------
   function drawHud(world, time) {
     // judul kecil atas (di atas plat gelap supaya terbaca)
@@ -472,6 +491,7 @@ export function createRenderer(canvas) {
       const items = collect(world, cam);
       // urutkan ulang berdasarkan jarak proyeksi (z dunia bisa sama-sama besar)
       for (const it of items) it.draw();
+      drawFireflies(world, cam);
       // kabut malam lembut di horizon
       const fog = ctx.createLinearGradient(0, VIEW.horizonY - 60, 0, VIEW.horizonY + 320);
       fog.addColorStop(0, 'rgba(30, 24, 46, 0.55)');
